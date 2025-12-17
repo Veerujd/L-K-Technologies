@@ -1,0 +1,353 @@
+/**
+ * LK Technologies - Premium Corporate Styles
+ * Design System: Glassmorphism, Deep Blue/Indigo Gradients, Clean Layout
+ */
+
+/* -------------------------------------------------------------------------- */
+/*                               variables                                    */
+/* -------------------------------------------------------------------------- */
+:root {
+    /* Colors - Deep Blue & Indigo Theme */
+    --primary-color: #0d6efd;
+    /* Bootstrap Primary Blue modified if needed */
+    --secondary-color: #6610f2;
+    /* Indigo */
+    --dark-bg: #0b0f19;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #a0aabf;
+    --accent: #0dcaf0;
+    /* Cyan accent */
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, #0b0f19 0%, #1a233a 100%);
+    --gradient-primary: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+
+    /* Shadows */
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+
+    /* Typography */
+    --font-heading: 'Inter', sans-serif;
+    /* Requires Google Font import */
+    --font-body: 'Inter', sans-serif;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               Global Setup                                 */
+/* -------------------------------------------------------------------------- */
+body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background-color: var(--dark-bg);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: #fff;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               Loader                                       */
+/* -------------------------------------------------------------------------- */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    flex-direction: column;
+    transition: opacity 0.5s ease;
+}
+
+.loader-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.loader-progress {
+    width: 100%;
+    height: 100%;
+    background: var(--primary-color);
+    transform: translateX(-100%);
+    animation: loaderProgress 1.5s ease-in-out forwards;
+}
+
+@keyframes loaderProgress {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Home Page Loader Specifics */
+.loader-logo {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 2rem;
+    animation: pulseGlow 2s infinite;
+}
+
+.spinner-custom {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(13, 110, 253, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--primary-color);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               Utilities                                    */
+/* -------------------------------------------------------------------------- */
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.btn-premium {
+    background: var(--gradient-primary);
+    border: none;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-premium:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+    color: #fff;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               Components                                   */
+/* -------------------------------------------------------------------------- */
+
+/* Header */
+.navbar {
+    background: rgba(11, 15, 25, 0.85);
+    /* Transparent dark */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #fff !important;
+    letter-spacing: -0.5px;
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    margin-left: 1rem;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #fff !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: var(--gradient-primary);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Cards (Services, Projects) */
+.premium-card {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 30px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.premium-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.08);
+    /* Slightly lighter on hover */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #fff;
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 180px 0 100px 0;
+    /* Extra top padding for fixed header */
+    background: var(--dark-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hero Background Glow */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(102, 16, 242, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(13, 110, 253, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+/* Footer */
+footer,
+#footer {
+    background: #05080f;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 60px;
+    padding-bottom: 30px;
+    color: var(--text-secondary);
+}
+
+footer h5,
+#footer h5 {
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+footer ul li {
+    margin-bottom: 10px;
+}
+
+footer ul li a {
+    color: var(--text-secondary);
+}
+
+footer ul li a:hover {
+    color: var(--accent);
+    padding-left: 5px;
+}
+
+/* Contact Info */
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.contact-info-item i {
+    color: var(--primary-color);
+    margin-right: 15px;
+    margin-top: 5px;
+}
+
+/* Smooth Scroll behavior if supported */
+html {
+    scroll-behavior: smooth;
+}

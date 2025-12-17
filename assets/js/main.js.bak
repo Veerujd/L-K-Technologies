@@ -1,0 +1,30 @@
+/**
+ * LK Technologies - Main Script
+ * Handles Scroll Animations and Interactive Inteface Elements
+ */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Initialize Scroll Animations
+    observeScrollElements();
+
+});
+
+function observeScrollElements() {
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                // Optional: Stop observing once revealed
+                // observer.unobserve(entry.target); 
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px" // Trigger slightly before element comes into full view
+    });
+
+    revealElements.forEach((el) => observer.observe(el));
+}
